@@ -12,7 +12,7 @@ node --test
 
 You need Node 22.15 or newer. The tests render `main.js` in Node with `host-stub.mjs`, a stand-in for the Herdr modules. No Herdr app is needed.
 
-The stub accepts only the element methods that `gpui-kit.d.ts` declares. `herdr-app check` writes that file into the folder that it checks. To get it, run `herdr-app check .` in this folder. Without the file, for example in CI, the test "every element method that main.js calls is in gpui-kit.d.ts" skips and says why. Git ignores the file.
+The stub accepts only the element methods that `gpui-kit.d.ts` declares. `herdr-app check` writes that file into the folder that it checks. To get it, run `herdr-app check .` in this folder. Without the file, for example in CI, the test "every element method that main.js calls is in gpui-kit.d.ts" accepts any method and prints a diagnostic line. Git ignores the file.
 
 `install.test.mjs` runs `install.sh` in a scratch Herdr home. It skips when `herdr-app` is not on your PATH.
 

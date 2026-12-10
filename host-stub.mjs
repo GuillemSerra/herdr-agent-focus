@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 
 // herdr-app check writes gpui-kit.d.ts, the element API of your Herdr. CI has no Herdr, so without
-// the file the stub accepts any element method, and the test that checks the methods skips itself.
+// the file the stub accepts any element method, and the test that checks the methods prints a diagnostic.
 const TYPES = new URL("./gpui-kit.d.ts", import.meta.url);
 export const HAS_TYPES = existsSync(TYPES);
 const METHODS = HAS_TYPES ? new Set(Array.from(readFileSync(TYPES, "utf8").matchAll(/^\s+(\w+)<Self extends [^>]+>\(this: Self/gm), (m) => m[1])) : null;

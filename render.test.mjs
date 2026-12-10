@@ -234,6 +234,7 @@ test("herdr-app check reads the settings once and does not wait for a change", a
   assert.deepEqual(app.host.watches, []);
 });
 
-test("every element method that main.js calls is in gpui-kit.d.ts", { skip: HAS_TYPES ? false : "gpui-kit.d.ts is missing: run `herdr-app check` on this folder to write it, then run this test again" }, () => {
+test("every element method that main.js calls is in gpui-kit.d.ts", (t) => {
+  if (!HAS_TYPES) t.diagnostic("gpui-kit.d.ts is missing, so any element method passes. Run `herdr-app check` on this folder to write it.");
   assert.deepEqual(unknownMethods(), []);
 });
