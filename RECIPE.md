@@ -15,7 +15,7 @@ The Agents sidebar of Herdr shows one row for each agent. This copy keeps your c
 - **The current agent**: the row with `focused`, else the sub-agent that the focused pane shows, else an agent of the shown tab.
 - **Follow**: `render` compares the current agent with `this.followed`. A new one starts a reveal of the kind `"follow"`.
 - **Folds**: a reveal opens the fold of the group of the current agent, and the fold of its parent when it is a sub-agent.
-- **Steps**: `render` builds `entries`, one `[address, element]` pair for each list entry, with `null` as the address of a header. A reveal runs up to 5 steps, one for each frame, because `scroll_to_item` scrolls only as far as the entry needs. The first step (`check`) scrolls to the row. The second (`aim`) reads the change of the scroll offset:
+- **Steps**: `render` builds `entries`, one `[address, element]` pair for each list entry, with `null` as the address of a header. A reveal runs up to 4 steps, one for each frame, because `scroll_to_item` scrolls only as far as the entry needs. The first step (`check`) scrolls to the row. The second (`aim`) reads the change of the scroll offset:
   - **up** (the check step moved the list up, so the row is at the top edge): step `head` scrolls to the header, then step `row` scrolls to the row, in case the group is taller than the list.
   - **down or none, from a button or a key**: step `below` scrolls to the entry about one list height below the header, so the header passes the top. Then `head` brings the header back up, and `row` scrolls to the row. The list height in entries comes from `content_size().height / entries.length`.
   - **none, from a follow**: the row is in view. The reveal ends, and the list does not move.
