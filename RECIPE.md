@@ -39,7 +39,7 @@ The agent-badges mod owns `mods/agent-badges/settings.json` of the Herdr home. T
 - Herdr confines a module import to the mod folder, so this mod keeps its own copy of the reader, `badges.js`. Copy `badges.js`, `badges.test.mjs` and `badges.fixture.json` from [herdr-agent-badges](https://github.com/GuillemSerra/herdr-agent-badges) byte for byte. Do not change them here.
 - `init` reads the file `mods/agent-badges/settings.json` of the Herdr home with `readTextFile` and parses it with `parseBadges`. A failed read gives no badge. Then it calls `cx.notify()` and waits in `watchFolder` on the folder `mods/agent-badges`. A change in the folder reads the file again. When the folder is missing, `watchFolder` rejects, and the loop sleeps 10 s, so it reads at most once in 10 s. In `herdr-app check` (`checking()` is true), the read does not end before the check does, and the loop starts no watch.
 - `render` calls `badgeMap(this.badges, terminals())` once. A row looks up its agent address.
-- The badge uses the draw code of the contract: element id `badge-<address>`, `badgeTip(badge)` for the tooltip, `svg(badge.icon)` with the full icon path that `badgeFor` gives, and `t[badge.color] ?? t.dim` for the color. `iconOnly` is true where the row names its space: the Priority view and a pinned row.
+- The badge uses the draw code of the contract: element id `badge-<address>`, `badgeTip(badge)` for the tooltip, `svg(badge.icon)` with the full icon path that `badgeFor` gives, and `badgeColor(t, badge.color)` for the color: the theme value when it is `#rrggbb`, else `dim`. `iconOnly` is true where the row names its space: the Priority view and a pinned row.
 - The collapsed rail and the sub-agent rows have no badge.
 
 ## Update after a Herdr update
