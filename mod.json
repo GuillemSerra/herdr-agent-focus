@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "title": "Agent focus",
+  "palette": [
+    { "title": "Scroll to the current agent", "command": "agent-focus.reveal", "words": "agents reveal locate focus find current sidebar" }
+  ],
+  "cloned_from": {
+    "name": "agents",
+    "version": "0.1.18"
+  }
+}
