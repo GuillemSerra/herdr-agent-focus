@@ -135,7 +135,7 @@ The mod runs no program and reaches no network. [SECURITY.md](SECURITY.md) lists
 
 ## Credits
 
-`locate.svg` is the `locate` icon of [Lucide](https://lucide.dev), under the ISC license. [LICENSE-lucide.txt](LICENSE-lucide.txt) has the text.
+`locate.svg` is the `locate-fixed` icon of [Lucide](https://lucide.dev), under the ISC license. [LICENSE-lucide.txt](LICENSE-lucide.txt) has the text.
 
 ## Development
 

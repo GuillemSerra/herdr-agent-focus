@@ -27,7 +27,7 @@ The Agents sidebar of Herdr shows one row for each agent. This copy keeps your c
 
 - `mod.json`: `place: "none"`, title "Agent focus", `cloned_from` (`agents` and the Herdr version), and one `palette` entry that runs `agent-focus.reveal`.
 - `main.js`: the shipped `agents` code and the additions above. `upstream/main.js` is the shipped code that it was cloned from. Run `git diff --no-index upstream/main.js main.js` to see each addition.
-- `locate.svg`: the Lucide `locate` icon (ISC license, `LICENSE-lucide.txt`). `main.js` draws it with `svg("mods/agent-focus/locate.svg")`.
+- `locate.svg`: the Lucide `locate-fixed` icon (ISC license, `LICENSE-lucide.txt`). `main.js` draws it with `svg("mods/agent-focus/locate.svg")`.
 - `badges.js`, `badges.test.mjs`, `badges.fixture.json`: copies of the agent badges contract.
 - `host-stub.mjs`, `render.test.mjs`, `themes.fixture.json`: the render tests. The stub stands in for `gpui-kit`, `gpui-base` and `herdr`, and records each element as a tree. It accepts only the methods that `gpui-kit.d.ts` declares. The test checks the reveal, the follow, the ring, a badge for each state of `badges.fixture.json` in the grouped view, the Priority view and a pinned row, no badge without settings, the live settings loop, the collapsed rail and a sub-agent row.
 - `install.sh`, `install.test.mjs`: the install script and its test.
