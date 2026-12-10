@@ -184,6 +184,13 @@ test("a row that names its space shows the icon only: the Priority view and a pi
   assert.equal(badge(grouped, "t0").text, STATES[0][1].text);
 });
 
+test("a state with a theme color that has an alpha draws in dim", async () => {
+  const state = { ...fixture(), theme: { ...theme, dim: "#6272a4", border: "#ffffff18" } };
+  state.files = { [SETTINGS_FILE]: JSON.stringify({ label: "agent.status", states: { plan: { text: "plan", icon: "square-pen", color: "border" } } }) };
+  const tree = (await start(state)).render();
+  assert.equal(badge(tree, "t0").color, "#6272a4");
+});
+
 test("without a settings file, with bad JSON or with a settings file that names another label, no row shows a badge", async () => {
   for (const files of [{}, { [SETTINGS_FILE]: "{not json" }, { [SETTINGS_FILE]: JSON.stringify({ label: "other.label", states: {} }) }]) {
     const tree = (await start({ ...fixture(), files })).render();

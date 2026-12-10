@@ -5,7 +5,7 @@
 import { View, div, image, svg } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
 import { agents, terminals, panes, focused, spaces, run, theme, shared, setShared, setAgentOrder, openOverlay, closeOverlay, props, window, layout, nextCommand, appHome, readTextFile, watchFolder, checking } from "herdr";
-import { parseBadges, badgeMap, badgeTip, SETTINGS, FOLDER } from "./badges.js";
+import { parseBadges, badgeMap, badgeTip, badgeColor, SETTINGS, FOLDER } from "./badges.js";
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -255,7 +255,7 @@ export default class Agents extends View {
 
   // A badge of the agent badges contract. iconOnly: the icon without the text, where the row also names its space.
   badge(t, b, id, { iconOnly = false } = {}) {
-    const color = t[b.color] ?? t.dim;
+    const color = badgeColor(t, b.color);
     const icon = Boolean(b.icon);
     return h_flex().id(id).flex_none().h(18).px(iconOnly && icon ? 4 : 6).gap(3).rounded(5).bg(color + "26").items_center()
       .tooltip(badgeTip(b))
