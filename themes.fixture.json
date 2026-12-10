@@ -1,0 +1,58 @@
+{
+  "graphite": {
+    "muted": "#98999b",
+    "working": "#e5c07b",
+    "done": "#76a8ff",
+    "ansi2": "#a6bd91",
+    "accent": "#96b2d7",
+    "blocked": "#f0705f"
+  },
+  "ink": {
+    "muted": "#96989c",
+    "working": "#e5c07b",
+    "done": "#76a8ff",
+    "ansi2": "#89c5aa",
+    "accent": "#91b6ee",
+    "blocked": "#f0705f"
+  },
+  "moss": {
+    "muted": "#979a99",
+    "working": "#e5c07b",
+    "done": "#76a8ff",
+    "ansi2": "#a0c4a2",
+    "accent": "#99b9cd",
+    "blocked": "#f0705f"
+  },
+  "paper": {
+    "muted": "#69696b",
+    "working": "#9a6700",
+    "done": "#2f6fe4",
+    "ansi2": "#1a7f37",
+    "accent": "#1f62d0",
+    "blocked": "#c93c2c"
+  },
+  "atom-one-dark": {
+    "muted": "#9c9ea1",
+    "working": "#e5c07b",
+    "done": "#61afef",
+    "ansi2": "#98c379",
+    "accent": "#61afef",
+    "blocked": "#e06c75"
+  },
+  "dracula": {
+    "muted": "#9fa0a5",
+    "working": "#f1fa8c",
+    "done": "#bd93f9",
+    "ansi2": "#50fa7b",
+    "accent": "#bd93f9",
+    "blocked": "#ff5555"
+  },
+  "win98": {
+    "muted": "#404040",
+    "working": "#808000",
+    "done": "#0000ff",
+    "ansi2": "#00aa00",
+    "accent": "#000080",
+    "blocked": "#ff0000"
+  }
+}
