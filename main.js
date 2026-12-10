@@ -4,7 +4,8 @@
 
 import { View, div, image, svg } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { agents, terminals, panes, focused, spaces, run, theme, shared, setShared, setAgentOrder, openOverlay, closeOverlay, props, window, layout, nextCommand } from "herdr";
+import { agents, terminals, panes, focused, spaces, run, theme, shared, setShared, setAgentOrder, openOverlay, closeOverlay, props, window, layout, nextCommand, appHome, readTextFile, watchFolder, checking } from "herdr";
+import { parseBadges, badgeMap, badgeTip, SETTINGS, FOLDER } from "./badges.js";
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -113,6 +114,17 @@ export default class Agents extends View {
         if ((await nextCommand()) !== "reveal") continue;
         this.revealing = true;
         cx.notify();
+      }
+    });
+    // The badges come from the settings file of the agent-badges mod: read it now, and again after each change in its folder.
+    // Without the file, or the folder, there is no badge, and a missing folder is read again after 10 s at most.
+    this.badges = null;
+    cx.spawn(async (cx) => {
+      for (;;) {
+        try { this.badges = parseBadges(await readTextFile(`${appHome()}/${SETTINGS}`)); } catch { this.badges = null; }
+        cx.notify();
+        if (checking()) return;
+        try { await watchFolder(`${appHome()}/${FOLDER}`); } catch { await cx.sleep(10000); }
       }
     });
   }
@@ -241,6 +253,16 @@ export default class Agents extends View {
     return div().size(7).mx(3).flex_none().rounded(4).bg(a.status === "done" ? color : t.dim + "00");
   }
 
+  // A badge of the agent badges contract. iconOnly: the icon without the text, where the row also names its space.
+  badge(t, b, id, { iconOnly = false } = {}) {
+    const color = t[b.color] ?? t.dim;
+    const icon = Boolean(b.icon);
+    return h_flex().id(id).flex_none().h(18).px(iconOnly && icon ? 4 : 6).gap(3).rounded(5).bg(color + "26").items_center()
+      .tooltip(badgeTip(b))
+      .when(icon, (el) => el.child(svg(b.icon).size(11).flex_none().text_color(color)))
+      .when(!(iconOnly && icon), (el) => el.child(div().text_size(10.5).font_semibold().text_color(color).child(b.text)));
+  }
+
   markCurrent(el, t, radius) {
     return el.bg(t.accent + "14").child(div().absolute().inset_0().rounded(radius).border(1).border_color(t.accent));
   }
@@ -253,6 +275,7 @@ export default class Agents extends View {
     let list = agents();
     this.listed = new Map(list.map((a) => [a.address, a.status]));
     const all = terminals();
+    const badges = badgeMap(this.badges, all);
     this.migratePins(all);
     const shown = focused()?.agent;
     const now = Date.now();
@@ -398,6 +421,7 @@ export default class Agents extends View {
         .child(h_flex().flex_1().min_w(0).gap(5).items_center()
           .child(div().min_w(0).max_w(full && more ? 120 : 200).truncate().text_color(idle ? t.muted : t.foreground).child(name))
           .when(full && Boolean(more), el => el.child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(`\u00b7 ${more}`))))
+        .when(badges.has(a.address), el => el.child(this.badge(t, badges.get(a.address), `badge-${a.address}`, { iconOnly: full })))
         .when(Boolean(machine), el => el.child(div().text_size(10).text_color(t.dim).child(machine)))
         .when(subs.length > 0, el => el.child(fold(a, subs)))
         .when(this.hovered === a.address, el => el.child(pin))
