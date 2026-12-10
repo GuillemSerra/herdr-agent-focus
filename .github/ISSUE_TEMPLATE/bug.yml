@@ -1,0 +1,52 @@
+name: Bug report
+description: The sidebar does not scroll to your agent, draws a wrong row or badge, or shows an error.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste a token or a private space name. For a vulnerability, read SECURITY.md and use **Report a vulnerability** in the Security tab.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "15.2"
+    validations:
+      required: true
+  - type: input
+    id: herdr
+    attributes:
+      label: Herdr version
+      description: The output of `herdr-app --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: Sort of the sidebar
+      options:
+        - Priority
+        - Grouped by space
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: For example, "I switched to an agent in a folded group, then pressed Cmd-Shift-J".
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Add the output of `herdr-app status` if the sidebar shows an error.
+      render: text
+    validations:
+      required: true
