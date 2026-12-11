@@ -1,0 +1,375 @@
+{
+  "spaces": [
+    {
+      "name": "shop-api",
+      "tabs": [
+        {
+          "name": "SHOP-142 refunds",
+          "agents": [
+            {
+              "name": "refunds",
+              "title": "SHOP-142 refunds",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: send a refund webhook."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-142 tests",
+          "agents": [
+            {
+              "name": "refund-tests",
+              "title": "SHOP-142 tests",
+              "state": "idle",
+              "labels": {
+                "agent.status": "review"
+              },
+              "lines": [
+                "Task: test the refund webhook."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-143",
+          "agents": [
+            {
+              "name": "rate-limit",
+              "title": "SHOP-143",
+              "state": "blocked",
+              "labels": {
+                "agent.status": "blocked"
+              },
+              "lines": [
+                "Question: may I change the gateway?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "web-store",
+      "tabs": [
+        {
+          "name": "SHOP-144 cart drawer",
+          "agents": [
+            {
+              "name": "cart",
+              "title": "SHOP-144 cart",
+              "state": "done",
+              "labels": {
+                "agent.status": "done"
+              },
+              "lines": [
+                "Task: open the cart in a drawer."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-145 checkout copy",
+          "agents": [
+            {
+              "name": "checkout",
+              "title": "SHOP-145 copy",
+              "state": "working",
+              "labels": {
+                "agent.status": "plan"
+              },
+              "lines": [
+                "Task: rewrite the error messages."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-147 product page",
+          "agents": [
+            {
+              "name": "product-page",
+              "title": "SHOP-147 page",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: show stock on the page."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop-infra",
+      "tabs": [
+        {
+          "name": "SHOP-90 cache",
+          "agents": [
+            {
+              "name": "cache",
+              "title": "SHOP-90 cache",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: warm the cache after a deploy."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-146 backups",
+          "agents": [
+            {
+              "name": "backups",
+              "title": "SHOP-146 backups",
+              "state": "idle",
+              "labels": {
+                "agent.status": "plan"
+              },
+              "lines": [
+                "Task: check the nightly backups."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-148 deploys",
+          "agents": [
+            {
+              "name": "deploys",
+              "title": "SHOP-148 deploys",
+              "state": "idle",
+              "labels": {
+                "agent.status": "review"
+              },
+              "lines": [
+                "Task: add a smoke test to deploys."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop-mobile",
+      "tabs": [
+        {
+          "name": "SHOP-150 push",
+          "agents": [
+            {
+              "name": "push",
+              "title": "SHOP-150 push",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: push an alert on dispatch."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-151 deep links",
+          "agents": [
+            {
+              "name": "deep-links",
+              "title": "SHOP-151 links",
+              "state": "idle",
+              "labels": {
+                "agent.status": "plan"
+              },
+              "lines": [
+                "Task: open a product from a link."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-152",
+          "agents": [
+            {
+              "name": "login",
+              "title": "SHOP-152",
+              "state": "blocked",
+              "labels": {
+                "agent.status": "blocked"
+              },
+              "lines": [
+                "Question: may I reset the test user?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop-search",
+      "tabs": [
+        {
+          "name": "SHOP-153 synonyms",
+          "agents": [
+            {
+              "name": "synonyms",
+              "title": "SHOP-153 terms",
+              "state": "working",
+              "labels": {
+                "agent.status": "plan"
+              },
+              "lines": [
+                "Task: add synonyms to the search."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-154 index",
+          "agents": [
+            {
+              "name": "index",
+              "title": "SHOP-154 index",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: rebuild the index in batches."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-155 ranking",
+          "agents": [
+            {
+              "name": "ranking",
+              "title": "SHOP-155 rank",
+              "state": "done",
+              "labels": {
+                "agent.status": "done"
+              },
+              "lines": [
+                "Task: boost items that are in stock."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop-billing",
+      "tabs": [
+        {
+          "name": "SHOP-156 invoices",
+          "agents": [
+            {
+              "name": "invoices",
+              "title": "SHOP-156 invoice",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: make the invoice PDF faster."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-157 tax",
+          "agents": [
+            {
+              "name": "tax",
+              "title": "SHOP-157 tax",
+              "state": "idle",
+              "labels": {
+                "agent.status": "review"
+              },
+              "lines": [
+                "Task: update the tax rate table."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-158",
+          "agents": [
+            {
+              "name": "export",
+              "title": "SHOP-158",
+              "state": "blocked",
+              "labels": {
+                "agent.status": "blocked"
+              },
+              "lines": [
+                "Question: which date range?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop-admin",
+      "tabs": [
+        {
+          "name": "SHOP-160 roles",
+          "agents": [
+            {
+              "name": "roles",
+              "title": "SHOP-160 roles",
+              "state": "working",
+              "labels": {
+                "agent.status": "build"
+              },
+              "lines": [
+                "Task: edit roles in one dialog."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-161 audit log",
+          "agents": [
+            {
+              "name": "audit-log",
+              "title": "SHOP-161 audit",
+              "state": "idle",
+              "labels": {
+                "agent.status": "done"
+              },
+              "lines": [
+                "Task: filter the audit log by user."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SHOP-162 reports",
+          "agents": [
+            {
+              "name": "reports",
+              "title": "SHOP-162 report",
+              "state": "working",
+              "labels": {
+                "agent.status": "plan"
+              },
+              "lines": [
+                "Task: send a weekly sales report."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
