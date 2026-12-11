@@ -141,4 +141,4 @@ The mod runs no program and reaches no network. [SECURITY.md](SECURITY.md) lists
 
 To run the tests or make the images again, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>The GIFs come from `scripts/demo/render.py`, with fictional data.</sub>
+<sub>The images come from a real Herdr window with fictional data. Run `uv run --no-project --with fonttools python3 scripts/demo/render.py --badges ../herdr-agent-badges`, then `scripts/demo/brand.py`.</sub>
