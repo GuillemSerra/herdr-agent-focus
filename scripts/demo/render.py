@@ -69,7 +69,9 @@ class Scene:
     setup: tuple[str, ...] = ()  # Steps before the first frame. They are not shot.
 
 
-HOME = ("do space.move --id sp-shop-api --index 1", "do tab.select --id tb-shop-api-1", "quiet", "warm 4")
+# A hidden window shows "Loading..." under Spaces until the selected space changes and an agent gets the focus.
+HOME = ("do space.move --id sp-shop-api --index 1", "do space.select --index 2", "wait 1", "do space.select --index 1",
+        "wait 1", "do tab.select --id tb-shop-api-1", "do agent.focus --terminal t1", "quiet", "warm 4")
 AWAY = ("do space.move --id sp-shop-api --index 5", "warm 2")  # The current agent is in view no more: its space moved down the list.
 REVEAL = "do agent-focus.reveal"
 PANEL = (0, 195, 330, 295)  # The agents list: no Spaces list and no pane header.
