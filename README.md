@@ -91,7 +91,7 @@ The row that you view has an accent ring and a light fill. You find it at one lo
 
 The button is the crosshair at the right of the **Agents** title, next to the sort button. Click it to do the same as the key. Its tooltip says **Scroll to the current agent**.
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/button.png"><img alt="The locate button in the header of the agents panel, and the list that scrolls after a click" src="docs/media/button.gif" width="760"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/button.png"><img alt="The locate button, or Cmd-Shift-J, scrolls the list back to the current agent." src="docs/media/button.gif" width="760"></picture></p>
 
 ## Badges
 
