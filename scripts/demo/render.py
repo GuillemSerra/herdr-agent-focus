@@ -103,8 +103,8 @@ SCENES = (
     ), crop=PANEL, setup=HOME),
     Scene("button", 760, (
         Frame((), 1.5),
-        Frame((REVEAL,), 0.3, chip="click", settle=0.15),
-        Frame((), 0.3, chip="click", settle=0.15),
+        Frame((REVEAL,), 0.3, chip="⌘ ⇧ J or click", settle=0.15),
+        Frame((), 0.3, chip="⌘ ⇧ J or click", settle=0.15),
         Frame((), 2.6, still=True),
     ), crop=PANEL, setup=HOME + AWAY),
 )
