@@ -142,3 +142,11 @@ The mod runs no program and reaches no network. [SECURITY.md](SECURITY.md) lists
 To run the tests or make the images again, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <sub>The images come from a real Herdr window with fictional data. Run `uv run --no-project --with fonttools python3 scripts/demo/render.py --badges ../herdr-agent-badges`, then `uv run --no-project --with fonttools python3 scripts/demo/brand.py`. [CONTRIBUTING.md](CONTRIBUTING.md#images) lists what they need.</sub>
+
+## License
+
+MIT. See [LICENSE](LICENSE). These files keep their own licenses:
+
+- `main.js` and `upstream/main.js`: the code of the Herdr `agents` mod 0.1.18 is under the Apache License 2.0 ([LICENSE-herdr.txt](LICENSE-herdr.txt)). The changes in `main.js` are under the same license.
+- `locate.svg`: the Lucide ISC license ([LICENSE-lucide.txt](LICENSE-lucide.txt)).
+- The demo fonts in `docs/demo/fonts/`.

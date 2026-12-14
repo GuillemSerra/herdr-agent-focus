@@ -45,3 +45,4 @@ The render opens a second Herdr window with its own home and its own core under 
 | `RECIPE.md` | The brief to build this mod again from an empty folder. |
 | `docs/` | The brand kit, the media and the demo fonts. |
 | `scripts/demo/` | The scripts that draw every image. |
+| `LICENSE`, `LICENSE-herdr.txt` | The MIT license of the repo, and the Apache License 2.0 of the Herdr code in `main.js` and `upstream/main.js`. |
